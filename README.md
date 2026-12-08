@@ -1,16 +1,23 @@
-# TrustID Android SDK sample
+# TrustID Android SDK Sample
 
-This checkout contains two modules: `:eidsdk` (the Android library and its checked-in local dependencies) and `:app` (a sample app with NFC/camera entry points). It is a legacy integration example, not a runnable identity service or a production verification claim.
+A legacy two-module Android example that demonstrates how a sample app exposes camera and NFC screens backed by an identity SDK. It is not a hosted identity service or evidence of production verification.
 
-## Build and check without an identity document
+## Build without opening camera or NFC
 
-Use JDK 17, Android SDK Platform 35, and the checked-in Gradle 8.11.1 wrapper. The sample app's minimum Android version is 26. Run from the repository root:
+1. Install JDK 17 and Android SDK Platform 35. The checked-in wrapper uses Gradle 8.11.1; the sample app's minimum Android API is 26.
+2. Use only the authorized local integration dependencies. Verify their provenance and redistribution terms before reusing them.
+3. From the repository root, run:
 
-```sh
-./gradlew --version
-./gradlew :app:assembleDebug :eidsdk:testDebugUnitTest :app:testDebugUnitTest
-```
+   ```sh
+   ./gradlew --version
+   ./gradlew :app:assembleDebug :eidsdk:testDebugUnitTest :app:testDebugUnitTest
+   ```
 
-On Windows, use `gradlew.bat` in place of `./gradlew`. A dependency-resolution error should be investigated against the configured repositories and local library files; it is not a reason to substitute unidentified binary downloads. Third-party local libraries are part of this historical checkout; check their provenance and redistribution terms before reusing them.
+   On Windows, use `gradlew.bat` instead. These are development build and JVM test commands, not a hardware acceptance test. Dependency resolution still needs the repositories and local libraries configured by the project.
 
-APK compilation and JVM tests are offline from camera/NFC features. The sample's hardware paths are a separate integration exercise: use only authorized sandbox hardware and synthetic test data. Do not log, commit, or share personal identity documents, biometric captures, NFC dumps, test keys, or screenshots containing identity information. No release signing is required for the build commands above.
+## Code map
+
+- [`app/`](app) is the sample shell, including selection, camera, and NFC screens.
+- [`eidsdk/`](eidsdk) contains the reusable Android library and its integration code.
+
+For any separate hardware check, use authorized sandbox equipment and synthetic test data. Do not collect or commit identity images, biometric captures, NFC dumps, test keys, or screenshots containing personal information.
